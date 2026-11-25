@@ -220,11 +220,38 @@ class RepositoryOutputTests(unittest.TestCase):
         self.assertIsNone(regex.search("http://203.205.151.204/other/5eac4f54"))
         self.assertIsNone(regex.search("http://203.205.151.204/mmtls/5eac4f5"))
 
+    def test_harness_rejections_keep_approved_exact_scope(self):
+        rejected = set(active_lines(ROOT / "dist" / "reject_ruleset.txt"))
+        approved = """
+            http-intake.logs.us5.datadoghq.com browser-intake-us5-datadoghq.com
+            browser-intake-datadoghq.com browser-intake-us3-datadoghq.com
+            browser-intake-ap1-datadoghq.com browser-intake-ap2-datadoghq.com
+            browser-intake-datadoghq.eu browser-intake-ddog-gov.com
+            dsh-otel-collector.deepseeksvc.com o33249.ingest.us.sentry.io
+            telemetry.nousresearch.com feedback-pa.googleapis.com
+            analytics.services.jetbrains.com api.zed.dev
+            telemetry.individual.githubcopilot.com copilot-telemetry.githubusercontent.com
+            metrics.cursor.sh
+        """.split()
+        self.assertEqual(len(approved), 17)
+        for domain in approved:
+            self.assertIn(f"DOMAIN,{domain}", rejected)
+            self.assertNotIn(f"DOMAIN-SUFFIX,{domain}", rejected)
+        self.assertIn("DOMAIN-SUFFIX,firebaselogging-pa.googleapis.com", rejected)
+        for domain in """
+            ab.chatgpt.com api.mixpanel.com us.i.posthog.com
+            westus-0.in.applicationinsights.azure.com mobile.events.data.microsoft.com
+            api.anthropic.com chatgpt.com gov.chatgpt.com
+            daily-cloudcode-pa.googleapis.com play.googleapis.com
+        """.split():
+            self.assertNotIn(f"DOMAIN,{domain}", rejected)
+            self.assertNotIn(f"DOMAIN-SUFFIX,{domain}", rejected)
+
     def test_legacy_manual_import_is_scoped_and_conflicts_are_resolved(self):
         enterprise_manual = active_lines(ROOT / "dist" / "china_enterprise_manual_ruleset.txt")
         force_direct = active_lines(ROOT / "dist" / "force_direct_ruleset.txt")
         rejected = active_lines(ROOT / "dist" / "reject_ruleset.txt")
-        self.assertEqual((len(enterprise_manual), len(force_direct), len(rejected)), (264, 6, 63))
+        self.assertEqual((len(enterprise_manual), len(force_direct), len(rejected)), (264, 6, 80))
         self.assertEqual(len(force_direct), len(set(force_direct)))
         self.assertEqual(len(rejected), len(set(rejected)))
         for domain in {

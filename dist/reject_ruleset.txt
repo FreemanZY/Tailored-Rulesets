@@ -3,6 +3,37 @@
 # Group: Google and Firebase telemetry
 DOMAIN-SUFFIX,firebaselogging-pa.googleapis.com
 
+# Group: Coding harness telemetry and diagnostic reporting (reviewed 2026-11-25)
+# Exact hosts only; experiment/feature-gate and mixed inference hosts are excluded.
+# Datadog intake hosts are shared infrastructure; blocking also affects other clients.
+# Claude Code network requirements: https://code.claude.com/docs/en/network-config
+# Claude Desktop egress: https://claude.com/docs/third-party/claude-desktop/telemetry
+DOMAIN,http-intake.logs.us5.datadoghq.com
+DOMAIN,browser-intake-us5-datadoghq.com
+DOMAIN,browser-intake-datadoghq.com
+DOMAIN,browser-intake-us3-datadoghq.com
+DOMAIN,browser-intake-ap1-datadoghq.com
+DOMAIN,browser-intake-ap2-datadoghq.com
+DOMAIN,browser-intake-datadoghq.eu
+DOMAIN,browser-intake-ddog-gov.com
+# DSH: https://github.com/deepseek-ai/deepseek-harness/blob/4b399c39a6d1479cd84ca591b4d7c88e24d38a96/packages/host/product-telemetry-otel/README.md
+DOMAIN,dsh-otel-collector.deepseeksvc.com
+# Codex feedback: https://github.com/openai/codex/blob/ebd0765aafa255d63ebf690ebdffe0164dc14a0c/codex-rs/feedback/src/lib.rs
+DOMAIN,o33249.ingest.us.sentry.io
+# Hermes opt-in metrics: https://github.com/NousResearch/hermes-agent/blob/main/website/docs/developer-guide/relay-shared-metrics.md
+DOMAIN,telemetry.nousresearch.com
+# Google optional backend; feedback purpose is inferred, not explicitly classified as telemetry.
+# https://docs.cloud.google.com/docs/security/compliance/deploy-antigravity-us-public-sector
+DOMAIN,feedback-pa.googleapis.com
+# Community traffic capture (July-September 2025); version-scoped observations.
+# https://chasersystems.com/blog/what-data-do-coding-agents-send-and-where-to
+DOMAIN,analytics.services.jetbrains.com
+DOMAIN,api.zed.dev
+DOMAIN,telemetry.individual.githubcopilot.com
+DOMAIN,copilot-telemetry.githubusercontent.com
+# Cursor staff statement: https://forum.cursor.com/t/cursor-connects-to-multiple-undocumented-domains/162860
+DOMAIN,metrics.cursor.sh
+
 # Group: Alibaba ecosystem telemetry and advertising
 DOMAIN,abtest.alibaba.com
 DOMAIN,ad-track.fliggy.com
