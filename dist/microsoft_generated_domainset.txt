@@ -1,5 +1,5 @@
 # GENERATED DOMAIN-SET: Official Microsoft service endpoints; do not edit manually.
-# Source versions: Worldwide=2026103000, China=2026073100, USGovDoD=2026090200, USGovGCCHigh=2026070100, PowerApps=be95bf27496e, Supplemental=aaa3d8174cf4
+# Source versions: Worldwide=2026113000, China=2026073100, USGovDoD=2026090200, USGovGCCHigh=2026070100, PowerApps=be95bf27496e, Supplemental=aaa3d8174cf4
 # Exact source names stay exact; source *.example.com becomes .example.com.
 .aadrm.cn
 .aadrm.com
@@ -208,7 +208,6 @@ attachments-dod.office365-net.us
 attachments.office365-net.cn
 attachments.office365-net.us
 augloop.svc.cloud.microsoft
-auth.gfx.ms
 autodiscover-s-dod.office365.us
 autodiscover-s.office365.us
 autologon.microsoftazuread-sso.com

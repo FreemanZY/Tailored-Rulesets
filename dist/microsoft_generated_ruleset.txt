@@ -1,5 +1,5 @@
 # GENERATED RULE-SET: Official Microsoft complex wildcards and IP ranges.
-# Source versions: Worldwide=2026103000, China=2026073100, USGovDoD=2026090200, USGovGCCHigh=2026070100, PowerApps=be95bf27496e, Supplemental=aaa3d8174cf4
+# Source versions: Worldwide=2026113000, China=2026073100, USGovDoD=2026090200, USGovGCCHigh=2026070100, PowerApps=be95bf27496e, Supplemental=aaa3d8174cf4
 # Policies belong in the consuming Surge profile.
 DOMAIN-WILDCARD,*cdn.onenote.net
 DOMAIN-WILDCARD,*displaycatalog.mp.microsoft.com
@@ -35,7 +35,6 @@ IP-CIDR,20.140.232.0/23,no-resolve
 IP-CIDR,20.158.112.0/21,no-resolve
 IP-CIDR,20.190.128.0/18,no-resolve
 IP-CIDR,20.231.128.0/19,no-resolve
-IP-CIDR,23.103.160.0/20,no-resolve
 IP-CIDR,23.103.191.0/24,no-resolve
 IP-CIDR,23.103.199.0/25,no-resolve
 IP-CIDR,23.103.199.128/25,no-resolve
@@ -183,7 +182,7 @@ IP-CIDR6,2406:e500:4600::/39,no-resolve
 IP-CIDR6,2406:e500:4900::/48,no-resolve
 IP-CIDR6,2406:e500:4a00::/39,no-resolve
 IP-CIDR6,2406:e500:5500::/48,no-resolve
-IP-CIDR6,2603:1006::/40,no-resolve
+IP-CIDR6,2603:1006::/36,no-resolve
 IP-CIDR6,2603:1006:1400::/40,no-resolve
 IP-CIDR6,2603:1006:2000::/48,no-resolve
 IP-CIDR6,2603:1007:200::/48,no-resolve
