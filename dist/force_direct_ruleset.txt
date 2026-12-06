@@ -12,3 +12,7 @@ DOMAIN,ss.epdg.epc.mnc260.mcc310.pub.3gppnetwork.org
 
 # Group: Endpoint pending reliable provenance
 DOMAIN,www.earlytrip.fun
+
+# Group: iReader e-reader FOTA update endpoints ( Anti-Ad .adups.* false-positive override )
+DOMAIN,fota5t.adups.cn
+DOMAIN,fota5t.adups.com
