@@ -251,7 +251,7 @@ class RepositoryOutputTests(unittest.TestCase):
         enterprise_manual = active_lines(ROOT / "dist" / "china_enterprise_manual_ruleset.txt")
         force_direct = active_lines(ROOT / "dist" / "force_direct_ruleset.txt")
         rejected = active_lines(ROOT / "dist" / "reject_ruleset.txt")
-        self.assertEqual((len(enterprise_manual), len(force_direct), len(rejected)), (264, 6, 80))
+        self.assertEqual((len(enterprise_manual), len(force_direct), len(rejected)), (285, 8, 80))
         self.assertEqual(len(force_direct), len(set(force_direct)))
         self.assertEqual(len(rejected), len(set(rejected)))
         for domain in {
@@ -458,7 +458,7 @@ class RepositoryOutputTests(unittest.TestCase):
                 self.assertTrue(covered("service." + root))
                 self.assertFalse(covered(root + ".example.org"))
                 self.assertFalse(covered("unrelated-" + root))
-        for host in ("api.m.mi.com", "api.miinsurtech.com", "s3.meituan.net",
+        for host in ("api.m.mi.com", "api.miinsurtech.com", "account.xiaomi.com", "s3.meituan.net",
                      "m.ctrip.com", "webresource.c-ctrip.com", "as.xiaojukeji.com",
                      "api.weibo.com", "www.sina.com.cn", "api.meishesdk.com",
                      "api.miguvideo.com", "uem.migu.cn", "res.mall.10010.cn",
@@ -494,7 +494,7 @@ class RepositoryOutputTests(unittest.TestCase):
             with self.subTest(unreviewed_root=root):
                 self.assertFalse(covered(root))
                 self.assertFalse(covered("unreviewed." + root))
-        for host in ("account.xiaomi.com", "adtrack.xiaojukeji.com", "ut.xiaojukeji.com",
+        for host in ("adtrack.xiaojukeji.com", "ut.xiaojukeji.com",
                      "eos-marketing.es.xiaojukeji.com", "apm-fe.xiaohongshu.com",
                      "upload-na0.qiniup.com", "unreviewed.fds.api.xiaomi.com",
                      "captcha1.fengkongcloud.cn", "castatic-xjp.fengkongcloud.cn",
