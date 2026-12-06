@@ -352,3 +352,26 @@ DOMAIN,castatic.fengkongcloud.cn
 # Group: Solidot observed website and resource hosts
 DOMAIN,icon.solidot.org
 DOMAIN,www.solidot.org
+
+# Group: Reviewed exact China enterprise endpoints (2026-12-06 review)
+DOMAIN,account.siliconflow.cn
+DOMAIN,account.xiaomi.com
+DOMAIN,as.xiaohongshu.com
+DOMAIN,assets.xmplus.cn
+DOMAIN,c.dun.163.com
+DOMAIN,cloud.siliconflow.cn
+DOMAIN,cnbj1.fds.api.xiaomi.com
+DOMAIN,cstaticdun.126.net
+DOMAIN,doh.pub
+DOMAIN,fe-static.xhscdn.com
+DOMAIN,i0.hdslb.com
+DOMAIN,i2.hdslb.com
+DOMAIN,ir-sdk.dun.163.com
+DOMAIN,push.air-matters.com
+DOMAIN,sns-avatar-qc.xhscdn.com
+DOMAIN,static01.siliconflow.cn
+DOMAIN,static02.siliconflow.cn
+DOMAIN,static03.siliconflow.cn
+DOMAIN,www.163.com
+DOMAIN,www.siliconflow.cn
+DOMAIN,www.workbuddy.cn
