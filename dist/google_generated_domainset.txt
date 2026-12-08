@@ -1,5 +1,5 @@
 # GENERATED DOMAIN-SET: official Google Workspace, ChromeOS and service endpoints; do not edit manually.
-# Semantic SHA-256: d45bef1e47993862a7906378d16ae08f9f43e50f8d7b49e2577dac419e16a677
+# Semantic SHA-256: 1d84912d1478c7fdedb9b342f7db622421486fd8592c0367ac7cf21ba1add3bc
 # Exact source names stay exact; source *.example.com becomes .example.com.
 .1e100.net
 .c.docs.google.com

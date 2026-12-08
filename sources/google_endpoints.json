@@ -34,10 +34,10 @@
     "34.4.112.0/20",
     "34.4.193.0/24",
     "34.4.194.0/23",
-    "34.4.196.0/22",
-    "34.4.200.0/21",
-    "34.4.224.0/19",
-    "34.5.0.0/16",
+    "34.5.16.0/20",
+    "34.5.32.0/19",
+    "34.5.64.0/18",
+    "34.5.128.0/17",
     "34.13.64.0/22",
     "34.13.80.0/20",
     "34.13.96.0/20",
@@ -151,8 +151,9 @@
     "34.183.64.0/23",
     "34.183.126.0/23",
     "34.183.134.0/23",
-    "34.183.175.0/24",
-    "34.183.176.0/20",
+    "34.183.178.0/23",
+    "34.183.180.0/22",
+    "34.183.184.0/21",
     "34.183.192.0/18",
     "34.184.10.0/23",
     "34.184.20.0/23",
@@ -161,8 +162,10 @@
     "34.184.60.0/22",
     "34.184.124.0/23",
     "34.184.140.0/23",
-    "34.184.174.0/23",
-    "34.184.176.0/20",
+    "34.184.177.0/24",
+    "34.184.178.0/23",
+    "34.184.180.0/22",
+    "34.184.184.0/21",
     "34.184.192.0/18",
     "34.185.0.0/18",
     "34.188.0.0/14",
@@ -398,7 +401,7 @@
   ],
   "ip_sources": {
     "cloud": {
-      "creation_time": "2026-11-07T00:11:44.610936",
+      "creation_time": "2026-12-08T06:39:20.353171",
       "prefixes": [
         {
           "ipv4Prefix": "8.34.208.0/23",
@@ -881,7 +884,27 @@
           "service": "Google Cloud"
         },
         {
+          "ipv4Prefix": "34.4.196.0/22",
+          "scope": "us-west1",
+          "service": "Google Cloud"
+        },
+        {
+          "ipv4Prefix": "34.4.200.0/21",
+          "scope": "us-west2",
+          "service": "Google Cloud"
+        },
+        {
           "ipv4Prefix": "34.4.208.0/20",
+          "scope": "us-west1",
+          "service": "Google Cloud"
+        },
+        {
+          "ipv4Prefix": "34.4.224.0/19",
+          "scope": "us-west1",
+          "service": "Google Cloud"
+        },
+        {
+          "ipv4Prefix": "34.5.0.0/20",
           "scope": "us-west1",
           "service": "Google Cloud"
         },
@@ -3461,6 +3484,21 @@
           "service": "Google Cloud"
         },
         {
+          "ipv4Prefix": "34.183.175.0/24",
+          "scope": "us-east4",
+          "service": "Google Cloud"
+        },
+        {
+          "ipv4Prefix": "34.183.176.0/24",
+          "scope": "europe-central2",
+          "service": "Google Cloud"
+        },
+        {
+          "ipv4Prefix": "34.183.177.0/24",
+          "scope": "me-central2",
+          "service": "Google Cloud"
+        },
+        {
           "ipv4Prefix": "34.184.0.0/24",
           "scope": "europe-west8",
           "service": "Google Cloud"
@@ -3873,6 +3911,21 @@
         {
           "ipv4Prefix": "34.184.172.0/23",
           "scope": "asia-northeast3",
+          "service": "Google Cloud"
+        },
+        {
+          "ipv4Prefix": "34.184.174.0/24",
+          "scope": "us-east4",
+          "service": "Google Cloud"
+        },
+        {
+          "ipv4Prefix": "34.184.175.0/24",
+          "scope": "europe-central2",
+          "service": "Google Cloud"
+        },
+        {
+          "ipv4Prefix": "34.184.176.0/24",
+          "scope": "me-central2",
           "service": "Google Cloud"
         },
         {
@@ -6166,11 +6219,11 @@
           "service": "Google Cloud"
         }
       ],
-      "sync_token": "1794039104610",
+      "sync_token": "1796740760353",
       "url": "https://www.gstatic.com/ipranges/cloud.json"
     },
     "goog": {
-      "creation_time": "2026-11-07T00:11:44.610936",
+      "creation_time": "2026-12-08T06:39:20.353171",
       "prefixes": [
         {
           "ipv4Prefix": "8.8.4.0/24"
@@ -6617,7 +6670,7 @@
           "ipv6Prefix": "2c0f:fb50::/32"
         }
       ],
-      "sync_token": "1794039104610",
+      "sync_token": "1796740760353",
       "url": "https://www.gstatic.com/ipranges/goog.json"
     }
   },
@@ -6625,7 +6678,7 @@
     {
       "canonical_url": "https://knowledge.workspace.google.com/admin/getting-started/set-up-a-google-workspace-host-name-allowlist",
       "id": "workspace",
-      "last_updated": "2026-10-26",
+      "last_updated": "2026-12-03",
       "records": [
         {
           "host": "*.googleapis.com",
@@ -7614,7 +7667,7 @@
     {
       "canonical_url": "https://knowledge.workspace.google.com/admin/security/firewall-and-proxy-settings",
       "id": "firewall",
-      "last_updated": "2026-10-26",
+      "last_updated": "2026-12-03",
       "records": [
         {
           "host": "*.c.docs.google.com",
@@ -8827,7 +8880,7 @@
     {
       "canonical_url": "https://knowledge.workspace.google.com/admin/security/obtain-google-ip-address-ranges",
       "id": "ip_ranges",
-      "last_updated": "2026-10-26",
+      "last_updated": "2026-12-03",
       "records": [],
       "title": "Obtain Google IP address ranges",
       "url": "https://knowledge.workspace.google.com/admin/security/obtain-google-ip-address-ranges"
@@ -10170,7 +10223,7 @@
     {
       "canonical_url": "https://knowledge.workspace.google.com/admin/meet/prepare-your-network-for-meet-meetings-and-live-streams",
       "id": "meet",
-      "last_updated": "2026-10-26",
+      "last_updated": "2026-12-03",
       "records": [
         {
           "host": "*.clients6.google.com",
@@ -10533,7 +10586,7 @@
     {
       "canonical_url": "https://knowledge.workspace.google.com/admin/drive/drive-and-sites-firewall-and-proxy-settings",
       "id": "drive",
-      "last_updated": "2026-10-26",
+      "last_updated": "2026-12-03",
       "records": [
         {
           "host": "*.c.docs.google.com",
@@ -10998,5 +11051,5 @@
     }
   ],
   "schema_version": 1,
-  "semantic_sha256": "d45bef1e47993862a7906378d16ae08f9f43e50f8d7b49e2577dac419e16a677"
+  "semantic_sha256": "1d84912d1478c7fdedb9b342f7db622421486fd8592c0367ac7cf21ba1add3bc"
 }
