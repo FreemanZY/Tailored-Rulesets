@@ -1,6 +1,6 @@
 # GENERATED DOMAIN-SET: Apple enterprise network hosts; do not edit manually.
 # Source: https://support.apple.com/en-us/101555
-# Published date: 2026-08-07; semantic SHA-256: 10ddf45a6e421473bdec1b70ac099e842ac8d55d1e47f386e0a859a4c9abd1a5
+# Published date: 2026-12-14; semantic SHA-256: 9b68cfdf1ca4f084807159dd650460a382f9c156b1a500c9e843f078b8dbfce0
 # Exact source names stay exact; source *.example.com becomes .example.com.
 .appattest.apple.com
 .apple-cloudkit.com
