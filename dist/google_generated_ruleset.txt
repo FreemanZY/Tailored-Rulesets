@@ -1,5 +1,5 @@
 # GENERATED RULE-SET: official Google complex host patterns and IP ranges; do not edit manually.
-# IP syncToken: 1796740760353; semantic SHA-256: 1d84912d1478c7fdedb9b342f7db622421486fd8592c0367ac7cf21ba1add3bc
+# IP syncToken: 1797365673806; semantic SHA-256: 281581946cf400a6f2c94b89704e272a457d3c88ef0c76c1f6786ed66dfe04c1
 # accounts.google.[country] is represented as accounts.google.* by explicit repository policy.
 # Policies belong in the consuming Surge profile.
 DOMAIN-WILDCARD,accounts.google.*
@@ -156,10 +156,10 @@ IP-CIDR,34.183.62.0/23,no-resolve
 IP-CIDR,34.183.64.0/23,no-resolve
 IP-CIDR,34.183.126.0/23,no-resolve
 IP-CIDR,34.183.134.0/23,no-resolve
-IP-CIDR,34.183.178.0/23,no-resolve
+IP-CIDR,34.183.179.0/24,no-resolve
 IP-CIDR,34.183.180.0/22,no-resolve
-IP-CIDR,34.183.184.0/21,no-resolve
-IP-CIDR,34.183.192.0/18,no-resolve
+IP-CIDR,34.183.208.0/20,no-resolve
+IP-CIDR,34.183.224.0/19,no-resolve
 IP-CIDR,34.184.10.0/23,no-resolve
 IP-CIDR,34.184.20.0/23,no-resolve
 IP-CIDR,34.184.28.0/23,no-resolve
@@ -167,11 +167,10 @@ IP-CIDR,34.184.36.0/22,no-resolve
 IP-CIDR,34.184.60.0/22,no-resolve
 IP-CIDR,34.184.124.0/23,no-resolve
 IP-CIDR,34.184.140.0/23,no-resolve
-IP-CIDR,34.184.177.0/24,no-resolve
 IP-CIDR,34.184.178.0/23,no-resolve
 IP-CIDR,34.184.180.0/22,no-resolve
-IP-CIDR,34.184.184.0/21,no-resolve
-IP-CIDR,34.184.192.0/18,no-resolve
+IP-CIDR,34.184.208.0/20,no-resolve
+IP-CIDR,34.184.224.0/19,no-resolve
 IP-CIDR,34.185.0.0/18,no-resolve
 IP-CIDR,34.188.0.0/14,no-resolve
 IP-CIDR,35.187.128.0/20,no-resolve
