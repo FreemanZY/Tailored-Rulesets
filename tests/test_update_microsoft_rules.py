@@ -170,6 +170,31 @@ class MicrosoftRuleGeneratorTests(unittest.TestCase):
             fixture_power_apps_source()["semantic_hash"],
         )
 
+    def test_converts_learn_html_without_joining_hosts(self):
+        html_page = """<!DOCTYPE html><html><head>
+<meta name="ms.date" content="2026-09-10T00:00:00Z" />
+</head><body>
+<h2 id="required-services">Required services</h2>
+<table><thead><tr><th>Domains</th><th>Protocols</th><th>Uses</th></tr></thead><tbody>
+<tr><td>*.events.data.microsoft.com</td><td>https</td><td>Telemetry</td></tr>
+<tr><td>*.powerapps.com</td><td>https</td><td>Power Apps service</td></tr>
+<tr><td>api.bap.microsoft.com<br>*.api.bap.microsoft.com</td><td>https</td><td>Environment management</td></tr>
+<tr><td>arc.msn.com<br />arc-emea.msn.com</td><td>https</td><td>In-app campaigns</td></tr>
+<tr><td>http://*.crm#.dynamics.com and https://*.crm#.dynamics.com</td><td>https</td><td><ul><li>North America: no number</li><li>Europe: 4</li><li>Asia Pacific: 5</li></ul></td></tr>
+<tr><td>localhost<br>127.0.0.1</td><td>http</td><td>Local desktop loopback</td></tr>
+""" + "".join(
+            f"<tr><td>fixture{index}.powerapps.example</td><td>https</td><td>Fixture endpoint {index}</td></tr>"
+            for index in range(1, 20)
+        ) + """</tbody></table>
+<h2 id="deprecated-endpoints">Deprecated endpoints</h2>
+</body></html>"""
+        source = updater.build_power_apps_source(updater.power_apps_markdown_from_learn_html(html_page))
+        self.assertEqual(source["document_date"], "09/10/2026")
+        self.assertEqual(source["content_url"], updater.POWER_APPS_PAGE_URL)
+        self.assertEqual(source["semantic_hash"], fixture_power_apps_source()["semantic_hash"])
+        with self.assertRaises(updater.SourceDataError):
+            updater.power_apps_markdown_from_learn_html("<html><h2>Required services</h2></html>")
+
     def test_rejects_power_apps_structure_drift_and_unknown_url_template(self):
         with self.assertRaises(updater.SourceDataError):
             updater.build_power_apps_source(

@@ -45,10 +45,10 @@ PORTS_RE = re.compile(r"\d+(?:-\d+)?(?:,\s*\d+(?:-\d+)?)*\Z")
 LABEL_RE = re.compile(r"(?!-)[a-z0-9-]{1,63}(?<!-)\Z")
 SOURCE_BASE = "https://endpoints.office.com"
 POWER_APPS_PAGE_URL = "https://learn.microsoft.com/en-us/power-apps/limits-and-config"
-POWER_APPS_CONTENT_URL = (
-    "https://raw.githubusercontent.com/MicrosoftDocs/powerapps-docs/"
-    "main/powerapps-docs/limits-and-config.md"
-)
+# MicrosoftDocs/powerapps-docs no longer publishes limits-and-config.md (HTTP 404).
+# Learn's text/markdown rendering also joins hostnames that the HTML separates
+# with <br>, so the page itself, requested as HTML, is the content source.
+POWER_APPS_CONTENT_URL = POWER_APPS_PAGE_URL
 SOURCE_ID = "https://github.com/FreemanZY/Tailored-Rulesets/microsoft-endpoints"
 CLIENT_REQUEST_ID = str(uuid.uuid5(uuid.NAMESPACE_URL, SOURCE_ID))
 RETRY_DELAYS = (5, 15, 45)
@@ -823,11 +823,11 @@ def _request_json(url: str) -> Any:
     raise AssertionError("unreachable")
 
 
-def _request_text(url: str) -> str:
+def _request_text(url: str, *, accept: str | None = None) -> str:
     request = urllib.request.Request(
         url,
         headers={
-            "Accept": "text/plain, text/markdown;q=0.9, */*;q=0.1",
+            "Accept": accept or "text/plain, text/markdown;q=0.9, */*;q=0.1",
             "User-Agent": "Tailored-Rulesets Microsoft endpoint updater",
         },
     )
@@ -887,8 +887,71 @@ def fetch_payloads() -> dict[str, Any]:
     }
 
 
+def _html_table_cell(cell: str) -> str:
+    cell = HTML_BREAK_RE.sub("<br>", cell)
+    cell = re.sub(r"(?is)<a\b[^>]*>(.*?)</a>", r"\1", cell)
+    cell = re.sub(r"(?is)</?(?:strong|em|b|i|code|span)\b[^>]*>", "", cell)
+    cell = re.sub(r"\s+", " ", cell).strip()
+    if "|" in cell:
+        raise SourceDataError("Power Apps table cell contains a pipe")
+    return cell
+
+
+def _learn_power_apps_date(page: str) -> str:
+    patterns = (
+        r'(?i)<meta[^>]*name=["\']ms\.date["\'][^>]*content=["\'](\d{4})-(\d{2})-(\d{2})',
+        r'(?i)<meta[^>]*content=["\'](\d{4})-(\d{2})-(\d{2})[^"\']*["\'][^>]*name=["\']ms\.date["\']',
+    )
+    for pattern in patterns:
+        match = re.search(pattern, page)
+        if match:
+            year, month, day = match.groups()
+            return f"{month}/{day}/{year}"
+    raise SourceDataError("Power Apps page is missing ms.date")
+
+
+def power_apps_markdown_from_learn_html(page: str) -> str:
+    """Rebuild the markdown table from Learn HTML so <br>-separated hosts survive."""
+    if not isinstance(page, str) or not page.strip():
+        raise SourceDataError("Power Apps page must be non-empty text")
+    document_date = _learn_power_apps_date(page)
+    start = re.search(r"(?is)<h2[^>]*>\s*Required services\s*</h2>", page)
+    end = re.search(r"(?is)<h2[^>]*>\s*Deprecated endpoints\s*</h2>", page)
+    if not start or not end or end.start() <= start.end():
+        raise SourceDataError("Power Apps required-services section markers changed")
+    section = page[start.end() : end.start()]
+    table_match = re.search(r"(?is)<table\b.*?</table>", section)
+    if not table_match:
+        raise SourceDataError("Power Apps required-services table is missing")
+    rows = re.findall(r"(?is)<tr\b[^>]*>(.*?)</tr>", table_match.group(0))
+    markdown_rows: list[str] = []
+    for row in rows:
+        cells = re.findall(r"(?is)<t[dh]\b[^>]*>(.*?)</t[dh]>", row)
+        if len(cells) != 3:
+            raise SourceDataError(f"Power Apps HTML table row has {len(cells)} cells")
+        markdown_rows.append("| " + " | ".join(_html_table_cell(cell) for cell in cells) + " |")
+    if len(markdown_rows) < 2:
+        raise SourceDataError("Power Apps required-services table is empty")
+    return "\n".join(
+        [
+            "---",
+            f"ms.date: {document_date}",
+            "---",
+            "## Required services",
+            "",
+            markdown_rows[0],
+            "| --- | --- | --- |",
+            *markdown_rows[1:],
+            "",
+            "## Deprecated endpoints",
+            "",
+        ]
+    )
+
+
 def fetch_power_apps_source() -> dict[str, Any]:
-    return build_power_apps_source(_request_text(POWER_APPS_CONTENT_URL))
+    page = _request_text(POWER_APPS_CONTENT_URL, accept="text/html")
+    return build_power_apps_source(power_apps_markdown_from_learn_html(page))
 
 
 def fetch_supplemental_sources() -> dict[str, Any]:

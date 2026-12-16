@@ -134,14 +134,13 @@ python scripts/update_apple_rules.py --check
 
 ### Microsoft
 
-`scripts/update_microsoft_rules.py` combines the official Microsoft 365 endpoint web service, the required-services table from the official Power Apps limits and configuration page, and six fixed Microsoft documentation sources for Visual Studio Code, Windows 11, NCSI, Windows Time, and Whiteboard. Microsoft 365 covers Worldwide, China (21Vianet), USGovDoD, and USGovGCCHigh; all service areas, categories, required and optional records, IPv4, and IPv6 are retained. Each supplemental source has an explicit parser contract and minimum required entries so upstream format drift fails the update instead of silently dropping rules.
+`scripts/update_microsoft_rules.py` combines the official Microsoft 365 endpoint web service, the required-services table from the HTML of the official Power Apps limits and configuration page, and six fixed Microsoft documentation sources for Visual Studio Code, Windows 11, NCSI, Windows Time, and Whiteboard. Microsoft 365 covers Worldwide, China (21Vianet), USGovDoD, and USGovGCCHigh; all service areas, categories, required and optional records, IPv4, and IPv6 are retained. Each supplemental source has an explicit parser contract and minimum required entries so upstream format drift fails the update instead of silently dropping rules.
 
 Links used by the automation and its consumers:
 
 - Official web service documentation: <https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-ip-web-service?view=o365-worldwide>
 - API base: <https://endpoints.office.com>
 - Official Power Apps endpoint table: <https://learn.microsoft.com/en-us/power-apps/limits-and-config>
-- Microsoft-maintained Power Apps Markdown: <https://raw.githubusercontent.com/MicrosoftDocs/powerapps-docs/main/powerapps-docs/limits-and-config.md>
 - Visual Studio Code network connections: <https://code.visualstudio.com/docs/setup/network>
 - Windows 11 Enterprise endpoints: <https://learn.microsoft.com/en-us/windows/privacy/manage-windows-11-endpoints>
 - Windows 11 non-Enterprise endpoints: <https://learn.microsoft.com/en-us/windows/privacy/windows-11-endpoints-non-enterprise-editions>
