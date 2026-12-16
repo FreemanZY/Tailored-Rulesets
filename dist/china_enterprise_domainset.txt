@@ -283,3 +283,8 @@ cn-fp.apitd.net
 
 # JD instant delivery services operated by Dada
 .imdada.cn
+
+# Reviewed financial and municipal-service roots
+.cmbimg.com
+.eshimin.com
+.icbc-ltd.com
