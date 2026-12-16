@@ -2332,7 +2332,7 @@
     }
   },
   "power_apps": {
-    "content_url": "https://raw.githubusercontent.com/MicrosoftDocs/powerapps-docs/main/powerapps-docs/limits-and-config.md",
+    "content_url": "https://learn.microsoft.com/en-us/power-apps/limits-and-config",
     "document_date": "01/12/2026",
     "excluded_local_targets": [
       "127.0.0.1",
@@ -2438,7 +2438,7 @@
         "source_domains": [
           "*.powerapps.com"
         ],
-        "uses": "create.powerapps.com, content.powerapps.com, apps.powerapps.com, make.powerapps.com, \\*gateway.prod.island.powerapps.com, \\*gateway.prod.cm.powerapps.com, \\*harvest.preview.powerapps.com, and \\*harvest.powerapps.com"
+        "uses": "create.powerapps.com, content.powerapps.com, apps.powerapps.com, make.powerapps.com, *gateway.prod.island.powerapps.com, *gateway.prod.cm.powerapps.com, *harvest.preview.powerapps.com, and *harvest.powerapps.com"
       },
       {
         "excluded_targets": [],
@@ -2544,7 +2544,7 @@
         "source_domains": [
           "http://*.crm#.dynamics.com and https://*.crm#.dynamics.com"
         ],
-        "uses": "Required for environments access. Includes integration and static Content Delivery Network (CDN) content endpoints. Replace # in http://\\*.crm#.dynamics.com and https://\\*.crm#.dynamics.com with your region's number: Asia/Pacific: 5 Canada: 3 Europe, Africa, and Middle East: 15 and 4 France: 12 Germany: 16 India: 8 Japan: 7 North America: no number Oceania: 6 Singapore: 20 South Africa: 14 South America: 2 Switzerland: 17 UAE: 15 United Kingdom: 11 Dynamics 365 US Government: 9"
+        "uses": "Required for environments access. Includes integration and static Content Delivery Network (CDN) content endpoints. Replace # in http://*.crm#.dynamics.com and https://*.crm#.dynamics.com with your region's number: Asia/Pacific: 5 Canada: 3 Europe, Africa, and Middle East: 15 and 4 France: 12 Germany: 16 India: 8 Japan: 7 North America: no number Oceania: 6 Singapore: 20 South Africa: 14 South America: 2 Switzerland: 17 UAE: 15 United Kingdom: 11 Dynamics 365 US Government: 9"
       },
       {
         "excluded_targets": [],
@@ -2728,7 +2728,7 @@
         "uses": "This is used by the office header for reporting telemetry"
       }
     ],
-    "semantic_hash": "be95bf27496ef3cf053e144466dbe7c95192717a3a042d030b367ee48d853bd7"
+    "semantic_hash": "122b2a121916c70c3e76dba5de4e0f63145068308012585809fc15cdd7db0c80"
   },
   "schema_version": 3,
   "source": "https://endpoints.office.com",
