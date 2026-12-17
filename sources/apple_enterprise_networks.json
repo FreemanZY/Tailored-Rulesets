@@ -2720,7 +2720,7 @@
       "2a01:b740::/32"
     ]
   },
-  "published_date": "2026-12-14",
+  "published_date": "2026-12-16",
   "recent_changes": [
     "July 2026: Added a domain to the iCloud section (*.apple-dns.net) and corrected the hosts for Swift Playground.",
     "April 2026: Removed Apple Business Essentials and Apple Business Manager and added Apple Business.",
@@ -2728,10 +2728,10 @@
     "July 2025: Added IPv6 information related to firewalls, added new hosts for Apple School Manager and Apple Business API, and updated the host gateway.icloud.com to include XProtect updates.",
     "April 2025: Removed a host (ns.itunes.apple.com), corrected a host name (iphonesubmissions.apple.com), and added information for a host (deviceservices-external.apple.com).",
     "Support",
-    "pUse Apple products on enterprise networks"
+    "Use Apple products on enterprise networks"
   ],
   "schema_version": 1,
-  "semantic_sha256": "9b68cfdf1ca4f084807159dd650460a382f9c156b1a500c9e843f078b8dbfce0",
+  "semantic_sha256": "a198ccc89e8bc30f5c7c99a14d5589f9633fa77ca334e6e27f25a6c597a61470",
   "source": "https://support.apple.com/en-us/101555",
-  "title": "pUse Apple products on enterprise networks"
+  "title": "Use Apple products on enterprise networks"
 }
